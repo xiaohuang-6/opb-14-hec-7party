@@ -11,7 +11,8 @@ Does NOT import any task or checker code. Checks for every facet in submission/f
   4. Genuineness (no inseparable pair among the 8 points A..G, O).
   5. Exhaustive S_8 canonical form (all 40,320 permutations) confirming pairwise
      inequivalence among all submitted facets and zero overlap with the 8 accepted
-     canonical hashes in Physics Commons #797 and #1253.
+     canonical hashes in Physics Commons #797 and #1253 or the 9 orbits in
+     M. D. Stapleton (doi:10.5281/zenodo.24734549, public since 2 December 2026).
 """
 import hashlib
 import itertools
@@ -34,6 +35,19 @@ EXCLUDED_PC = {
     "2c2c57e46e3934c8f2a98a9b": "PC#797_T33_#1253_split5",
     "19f61c64e1bbdf4107cc5a98": "PC#797_T40_#1253_split4",
     "b081b2fbd4f5a90c0f187c41": "PC#797_E4257",
+}
+# All 9 orbits from M. D. Stapleton (doi:10.5281/zenodo.24734549, 2026-12-02).
+# Note: NEW7_1..NEW7_3 also coincide with PC #797 T44, T318, T386 respectively.
+EXCLUDED_STAPLETON = {
+    "c393ba52189d8d26fd569cb4": "Stapleton_NEW7_1_PC#797_T44",
+    "9ddd680d56094cd8f9c11c35": "Stapleton_NEW7_2_PC#797_T318",
+    "6b4db6499d636ace0465c501": "Stapleton_NEW7_3_PC#797_T386",
+    "a076846821379552bd3c3592": "Stapleton_NEW7_4_former_f1",
+    "337a439133d3bcd5ea018396": "Stapleton_NEW7_5",
+    "026e71465a9867e634020f71": "Stapleton_NEW7_6",
+    "8b447ee2aee35e56ff18ff98": "Stapleton_NEW7_7",
+    "f449a1fa524553ace35bb6ce": "Stapleton_NEW7_8",
+    "e48103d8e7a225aa66d9efdb": "Stapleton_NEW7_9",
 }
 PRIMES = [(1 << 61) - 1, 1000000007]
 
@@ -228,6 +242,7 @@ def main():
         h, aut = canon_hash_s8(c, perms)
         assert h not in seen, f"{name} eq {seen[h]}"
         assert h not in EXCLUDED_PC, f"{name} collides with {EXCLUDED_PC[h]}"
+        assert h not in EXCLUDED_STAPLETON, f"{name} collides with {EXCLUDED_STAPLETON[h]}"
         seen[h] = name
 
         # Contraction map
@@ -282,7 +297,7 @@ def main():
                 hist_neg[key] = hist_neg.get(key, 0) - x
         print(f"OK {name}: h={h} aut={aut} m={m_len} n={n_len} graphs={len(graphs)} ranks={rks} pos={dict(sorted(hist_pos.items()))} neg={dict(sorted(hist_neg.items()))}")
 
-    print(f"ALL {len(seen)} FACETS INDEPENDENTLY VERIFIED (maps, flows/cuts, rank 126 mod 2 primes, genuine, pairwise S8-inequivalent, 0 overlap with PC #797/#1253).")
+    print(f"ALL {len(seen)} FACETS INDEPENDENTLY VERIFIED (maps, flows/cuts, rank 126 mod 2 primes, genuine, pairwise S8-inequivalent, 0 overlap with PC #797/#1253 or Stapleton Zenodo 24734549).")
 
 
 if __name__ == "__main__":
